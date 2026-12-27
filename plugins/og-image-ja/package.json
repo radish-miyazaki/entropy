@@ -1,8 +1,8 @@
 {
-  "name": "og-image-cache",
+  "name": "og-image-ja",
   "version": "1.0.0",
   "private": true,
-  "description": "@quartz-community/og-image を包み、描く内容が変わったページの OGP 画像だけを作り直す",
+  "description": "@quartz-community/og-image を包み、OGP 画像の読了時間を日本語にする",
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -10,8 +10,8 @@
   },
   "main": "./index.js",
   "quartz": {
-    "name": "og-image-cache",
-    "displayName": "OG Image (cached)",
+    "name": "og-image-ja",
+    "displayName": "OG Image (Japanese)",
     "category": "emitter",
     "version": "1.0.0",
     "quartzVersion": ">=5.0.0",
@@ -49,6 +49,6 @@
     }
   },
   "peerDependencies": {
-    "@quartz-community/og-image": "^1.1.1"
+    "@quartz-community/og-image": "^1.4.0"
   }
 }

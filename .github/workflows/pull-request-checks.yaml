@@ -29,7 +29,9 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: .node-version
+          # 本家のテストの一部は、.node-version の 22.22.0 だと Node の不具合（nodejs/node#59384）で動かない。
+          # 本家の CI と同じ 24 で動かす。本番と同じ版での確認は、下の build が受け持つ
+          node-version: 24
           cache: npm
 
       - run: npm ci

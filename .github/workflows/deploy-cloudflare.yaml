@@ -31,7 +31,7 @@ jobs:
           node-version-file: .node-version
           cache: npm
 
-      # og-image-cache プラグインが描いた OGP 画像を、次のビルドに引き継ぐ。
+      # og-image プラグインが描いた OGP 画像を、次のビルドに引き継ぐ。
       # キャッシュは上書きできないので run_id を鍵に付け、直近のものを restore-keys で拾う
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
