@@ -4,6 +4,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # npm の依存は、本家 Quartz の新しい版を月 1 回まとめて取り込むときに上げる。
+    # プラグインだけ先に上げると本体とずれて表示が崩れるため、version update は 0 で止める。
+    open-pull-requests-limit: 0
     # Plugins declare these as peer dependencies (preact by 42 plugins, vfile by 15), so a
     # major bump here passes `npm ci` but breaks plugins at runtime (#2586). Upgrade them
     # deliberately, together with the plugins.
@@ -37,7 +40,7 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       ci-dependencies:
         applies-to: "version-updates"
