@@ -1,0 +1,83 @@
+# 本家の ci.yaml は jackyzha0/quartz でしか動かないので、entropy の PR はこの workflow で確かめる。
+# 本家を取り込むときに conflict しないよう、ci.yaml は変えずに別のファイルにしている
+name: Pull Request Checks
+
+on:
+  pull_request:
+    branches:
+      - v5
+
+permissions:
+  contents: read
+
+# 同じ PR に続けて push したときは、古い実行を止めて新しいほうだけを走らせる
+concurrency:
+  group: pull-request-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check and test
+    if: ${{ github.repository == 'radish-miyazaki/entropy' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # PR のコードを動かすので、checkout の token を残さない
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install local plugins
+        run: npm run install-plugins
+
+      - name: Check types and style
+        run: npm run check
+
+      - name: Test
+        run: npm test
+
+  # deploy-cloudflare.yaml と同じ手順で、本番と同じ content をビルドする（デプロイはしない）
+  build:
+    name: Build site
+    if: ${{ github.repository == 'radish-miyazaki/entropy' }}
+    runs-on: ubuntu-latest
+    # OGP 画像のキャッシュが使えないと、全ページの画像を描くので長くかかる
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # 更新日を git の履歴から取るので、履歴をすべて取る
+          fetch-depth: 0
+          # PR のコードを動かすので、checkout の token を残さない
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      # v5 のデプロイが残した OGP 画像を読むだけで、PR からは保存しない。
+      # run_id を付けた鍵は毎回外れるので、restore-keys で直近のものを拾う
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: quartz/.quartz-cache/og-images
+          key: og-images-${{ github.run_id }}
+          restore-keys: |
+            og-images-
+
+      - run: npm ci
+
+      - name: Install local plugins
+        run: npm run install-plugins
+
+      - name: Build Quartz
+        run: npm run quartz -- build
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
