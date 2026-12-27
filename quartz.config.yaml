@@ -104,8 +104,6 @@ plugins:
   - source: "@quartz-community/roam"
     enabled: false
     order: 92
-  - source: "@quartz-community/quartz-fonts"
-    enabled: true
   - source: "@quartz-themes/core"
     enabled: false
     options:
@@ -134,11 +132,11 @@ plugins:
     enabled: true
   - source: "@quartz-community/favicon"
     enabled: true
-  # 本体の og-image は直接使わず、下の og-image-cache から呼ぶ（有効にすると画像を 2 回作る）
+  # 本体の og-image は直接使わず、下の og-image-ja から呼ぶ（有効にすると画像を 2 回作る）
   - source: "@quartz-community/og-image"
     enabled: false
-  # 本体の og-image を包み、描く内容が変わったページの OGP 画像だけを作り直す（plugins/og-image-cache）
-  - source: ./plugins/og-image-cache
+  # 本体の og-image を包み、OGP 画像の読了時間を日本語にする（plugins/og-image-ja）
+  - source: ./plugins/og-image-ja
     enabled: true
     options:
       colorScheme: darkMode
