@@ -4,10 +4,10 @@
 // 色は quartz.config.yaml の theme.colors で決め、ここでは形と演出だけを足す
 
 :root {
-  // quartz-fonts プラグインはフォント名を引用符なしで出力するので、
-  // 数字を含む「M PLUS 1 Code」が無効になる。ここで引用符付きで上書きする
-  --headerFont: "M PLUS 1 Code", "JetBrains Mono", ui-monospace, monospace;
-  --titleFont: "M PLUS 1 Code", "JetBrains Mono", ui-monospace, monospace;
+  // JetBrains Mono には日本語がなく、Quartz の既定（後ろに monospace が続く）だと OS の太い字で描かれるので、
+  // コードの中の日本語は本文と同じフォントで出す
+  --codeFont: "JetBrains Mono", "JetBrains Mono Fallback", "IBM Plex Sans JP", monospace;
+  --font-monospace: var(--codeFont);
   --entropy-mono: "M PLUS 1 Code", "JetBrains Mono", ui-monospace, monospace;
   // 罫線やブロックの文字を持つ、OS の等幅フォント
   --entropy-art: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
